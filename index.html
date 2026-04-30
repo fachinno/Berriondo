@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Berriondo Fonda</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+}
+
+.carousel-item {
+    height: 90vh;
+    background-size: cover;
+    background-position: center;
+}
+
+/* Card central */
+.hero-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.hero-card .card {
+    background: rgba(0,0,0,0.7);
+    color: rgb(255, 255, 255);
+    border-radius: 20px;
+}
+
+.parraf {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1.2rem;
+    color: #d69b06;
+}
+
+/* Cards menú */
+.menu-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+.menu-card:hover {
+    transform: scale(1.03);
+    transition: 0.3s;
+}
+
+/* Footer */
+footer {
+    background: #111;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.whatsapp-btn {
+    background: #25D366;
+    color: white;
+}
+
+.whatsapp-float {
+position: fixed;
+width: 60px;
+height: 60px;
+bottom: 20px;
+right: 20px;
+background-color: #09eb63; 
+color: white;  
+font-size: 28px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+text-decoration: none;
+box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+z-index: 999;
+transition: all 0.3s ease;
+}
+
+.eventos-madre {
+    background-color: #f8f9fa;
+
+ background:/* linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), */
+            url('./img/imagen\ mama.jpg') center/cover no-repeat;
+padding: 80px 20px;
+}
+
+
+.whatsapp-float:hover {
+transform: scale(1.1);
+}
+
+/* Dropdown oscuro */
+.dropdown-menu {
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+}
+
+.dropdown-item {
+    color: #f0f0f0;
+    transition: 0.2s;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+    background-color: #333;
+    color: #fff;
+}
+
+.dropdown-item.active {
+    background-color: #444;
+}
+</style>
+
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+<div class="container">
+<img src="./img/LogoBerriondo-removebg-preview.png" alt="Logo" width="100" height="50" class="d-inline-block align-text-top">
+<a class="navbar-brand" href="#">El Berriondo Fonda Bar</a>
+
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="#">Inicio</a></li>
+<li class="nav-item"><a class="nav-link" href="#menuDiaModal">Menú del día</a></li>
+<li class="nav-item dropdown">
+<a class="nav-link dropdown-toggle " href="#platos" role="button" data-bs-toggle="dropdown">Platos Berriondos</a>
+<ul class="dropdown-menu">
+    <li><a class="dropdown-item" href="#" onclick="irAPlato('plato1')">Bandeja Paisa</a></li>
+    <li><a class="dropdown-item" href="#" onclick="irAPlato('plato2')">Chicharrón</a></li>
+    <li><a class="dropdown-item" href="#" onclick="irAPlato('plato3')">Chorizo Antioqueño</a></li>
+    <li><a class="dropdown-item" href="#" onclick="irAPlato('plato4')">Molida</a></li>
+    <li><a class="dropdown-item" href="#" onclick="irAPlato('plato5')">Pechuga ala Plancha</a></li>
+    <li><a class="dropdown-item" href="#" onclick="irAPlato('plato6')">Pechuga Apanada</a></li>
+    <li><a class="dropdown-item" href="#" onclick="irAPlato('plato7')">Cerdo</a></li>
+    <li><a class="dropdown-item" href="#" onclick="irAPlato('plato8')">Res</a></li>
+    <li><a class="dropdown-item" href="#" onclick="irAPlato('plato9')">Robalo Apanado</a></li>
+    <li><a class="dropdown-item" href="#" onclick="irAPlato('plato10')">Higado Encebollado</a></li>
+</ul>
+</li>
+<li class="nav-item"><a class="nav-link" href="#eventos">Eventos</a></li>
+<li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<div id="carouselExample" class="carousel slide hero" data-bs-ride="carousel">
+
+<div class="carousel-inner">
+
+<div class="carousel-item active" style="background-image:url('./img/berriondo\ facha.png')"></div>
+<div class="carousel-item" style="background-image:url('./img/berriondoplato5.png')"></div>
+<div class="carousel-item" style="background-image:url('./img/berriondoplato8.png')"></div>
+
+</div>
+
+<!-- Card central -->
+<div class="hero-card">
+<div class="card p-4 text-center">
+<h3>🔥 Menú del Día</h3>
+<p> Crema +Plato fuerte + jugo</p>
+<button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#menuDiaModal">
+Ver más
+</button>
+</div>
+</div>
+
+</div>
+
+<!-- ================= MODAL MENU DIA ================= -->
+<div class="modal fade" id="menuDiaModal">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h5>Menú del Día</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+<div class="modal-body">
+<img src="./img/Menu dia29.jpg" alt="Menú del Día" class="w-100 mb-3 rounded">
+<p>Crema + Plato Fuerte  + Bebida</p>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn whatsapp-btn">Pedir por WhatsApp</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ================= MENU ================= -->
+<section class="container py-5" id="platos">
+<img src="./img/LogoBerriondo-removebg-preview.png" alt="Logo" width="100" height="50" class="d-block align-text-center mb-3"> 
+<p class="parraf">E'Avemaria,¡Que hambre tan berraca! ome</p>
+<h2  class="text-center mb-4">Nuestros Platos</h2>
+
+<div class="row g-4">
+
+<!-- CARD -->
+<div class="col-md-4">
+<div class="card menu-card">
+<img src="./img/berriondoplato2.png">
+<div class="card-body">
+<h5>Bandeja Paisa</h5>
+<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#plato1">Ver plato</button>
+</div>
+</div>
+</div>
+
+<!-- CARD -->
+<div class="col-md-4">
+<div class="card menu-card">
+<img src="./img/berriondoplato1.png">
+<div class="card-body">
+<h5>Chicharrón</h5>
+<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#plato2">Ver plato</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card menu-card">
+<img src="./img/berriondoplato8.png">
+<div class="card-body">
+<h5>Chorizo Antioqueño</h5>
+<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#plato3">Ver plato</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card menu-card">
+<img src="./img/berriondoplato7.png">
+<div class="card-body">
+<h5>Molida</h5>
+<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#plato4">Ver plato</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card menu-card">
+<img src="./img/berriondoplato1.png">
+<div class="card-body">
+<h5>Pechuga ala Plancha</h5>
+<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#plato5">Ver plato</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card menu-card">
+<img src="./img/berriondoplato1.png">
+<div class="card-body">
+<h5>Pechuga Apanada</h5>
+<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#plato6">Ver plato</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card menu-card">
+<img src="./img/berriondoplato5.png">
+<div class="card-body">
+<h5>Cerdo</h5>
+<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#plato7">Ver plato</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card menu-card">
+<img src="./img/berriondoplato3.png">
+<div class="card-body">
+<h5>Res</h5>
+<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#plato8">Ver plato</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card menu-card">
+<img src="./img/berriondoplato1.png">
+<div class="card-body">
+<h5>Robalo Apanado</h5>
+<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#plato9">Ver plato</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card menu-card">
+<img src="./img/berriondoplato1.png">
+<div class="card-body">
+<h5>Higado Encebollado</h5>
+<button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#plato10">Ver plato</button>
+</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- ================= MODALES PLATOS ================= -->
+<div class="modal fade" id="plato1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header"><h5>Bandeja Paisa</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<img src="./img/berriondoplato2.png" alt="Bandeja Paisa" class="w-100 mb-3 rounded">
+<p><strong>Descripción:</strong> Plato típico completo y delicioso de la región.</p>
+<p><strong>Ingredientes:</strong></p>
+<ul>
+<li>Carne molida sazonada</li>
+<li>Frijoles refritos</li>
+<li>Arroz blanco</li>
+<li>Huevo frito y plátano maduro</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn btn-warning">Pedir este plato Berriondo</a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="plato2">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header"><h5>Chicharrón</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<img src="./img/berriondoplato1.png" alt="Chicharrón" class="w-100 mb-3 rounded">
+<p><strong>Descripción:</strong> Crujiente y delicioso chicharrón frito.</p>
+<p><strong>Ingredientes:</strong></p>
+<ul>
+<li>Cerdo fresco cortado en cubos</li>
+<li>Especias y sal</li>
+<li>Aceite para freír</li>
+<li>Acompañado de arepa y sopa</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn btn-warning">Pedir este plato Berriondo</a>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="modal fade" id="plato3">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header"><h5>Chorizo Antioqueño</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<img src="./img/berriondoplato8.png" alt="Chorizo Antioqueño" class="w-100 mb-3 rounded">
+<p><strong>Descripción:</strong> Delicioso y auténtico chorizo de la región.</p>
+<p><strong>Ingredientes:</strong></p>
+<ul>
+<li>Carne de cerdo molida</li>
+<li>Condimentos típicos antioqueños</li>
+<li>Tripas naturales</li>
+<li>Acompañado de arepa y hogao</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn btn-warning">Pedir este plato Berriondo</a>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="modal fade" id="plato4">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header"><h5>Molida</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<img src="./img/berriondoplato7.png" alt="Molida" class="w-100 mb-3 rounded">
+<p><strong>Descripción:</strong> Deliciosa y jugosa carne molida a la parrilla.</p>
+<p><strong>Ingredientes:</strong></p>
+<ul>
+<li>Carne molida de res</li>
+<li>Cebolla y tomate picados</li>
+<li>Cilantro y especias</li>
+<li>Acompañada de arroz, frijoles y plátano</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn btn-warning">Pedir este plato Berriondo</a>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="modal fade" id="plato5">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header"><h5>Pechuga ala Plancha</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<img src="./img/berriondoplato1.png" alt="Pechuga ala Plancha" class="w-100 mb-3 rounded">
+<p><strong>Descripción:</strong> Pechuga de pollo asada a la plancha, tierna y jugosa.</p>
+<p><strong>Ingredientes:</strong></p>
+<ul>
+<li>Pechuga de pollo fresca</li>
+<li>Limón y ajo</li>
+<li>Aceite de oliva y sal</li>
+<li>Acompañada de ensalada y papas doradas</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn btn-warning">Pedir este plato Berriondo</a>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="modal fade" id="plato6">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header"><h5>Pechuga Apanada</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<img src="./img/berriondoplato1.png" alt="Pechuga Apanada" class="w-100 mb-3 rounded">
+<p><strong>Descripción:</strong> Crujiente pechuga de pollo apanada y frita al punto perfecto.</p>
+<p><strong>Ingredientes:</strong></p>
+<ul>
+<li>Pechuga de pollo</li>
+<li>Huevo y harina de trigo</li>
+<li>Pan molido para empanar</li>
+<li>Acompañada de papas, arepa y salsa tártara</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn btn-warning">Pedir este plato Berriondo</a>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="modal fade" id="plato7">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header"><h5>Cerdo</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<img src="./img/berriondoplato5.png" alt="Cerdo" class="w-100 mb-3 rounded">
+<p><strong>Descripción:</strong> Delicioso y auténtico cerdo a la parrilla, suave y sabroso.</p>
+<p><strong>Ingredientes:</strong></p>
+<ul>
+<li>Costilla de cerdo fresca</li>
+<li>Especias y sazón antioqueña</li>
+<li>Limón y ajo</li>
+<li>Acompañado de yuca, arepa y hogao</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn btn-warning">Pedir este plato Berriondo</a>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="modal fade" id="plato8">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header"><h5>Res</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<img src="./img/berriondoplato3.png" alt="Res" class="w-100 mb-3 rounded">
+<p><strong>Descripción:</strong> Deliciosa y jugosa carne de res a la parrilla.</p>
+<p><strong>Ingredientes:</strong></p>
+<ul>
+<li>Carne de res premium (carne asada)</li>
+<li>Sal gema y pimienta</li>
+<li>Aceite y condimentos</li>
+<li>Acompañada de papas, arepa y ensalada fresca</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn btn-warning">Pedir este plato Berriondo</a>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="modal fade" id="plato9">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header"><h5>Robalo Apanado</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<img src="./img/berriondoplato1.png" alt="Robalo Apanado" class="w-100 mb-3 rounded">
+<p><strong>Descripción:</strong> Crujiente robalo apanado y frito, pescado fresco del día.</p>
+<p><strong>Ingredientes:</strong></p>
+<ul>
+<li>Filete de robalo fresco</li>
+<li>Huevo y harina</li>
+<li>Pan molido para empanar</li>
+<li>Acompañado de papas, arepa y salsa de limón</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn btn-warning">Pedir este plato Berriondo</a>
+</div>
+</div>
+</div>
+</div>
+
+
+<div class="modal fade" id="plato10">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header"><h5>Hígado Encebollado</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body">
+<img src="./img/berriondoplato1.png" alt="Hígado Encebollado" class="w-100 mb-3 rounded">
+<p><strong>Descripción:</strong> Delicioso y jugoso hígado de res encebollado.</p>
+<p><strong>Ingredientes:</strong></p>
+<ul>
+<li>Hígado de res tierno</li>
+<li>Cebolla roja en tajadas</li>
+<li>Ajo, limón y especias</li>
+<li>Acompañado de arepa, papas y hogao</li>
+</ul>
+</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn btn-warning">Pedir este plato Berriondo</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ================= EVENTOS ================= -->
+<section class= "eventos-madre"  id="eventos">
+<div class="container">
+<h2 class="text-center mb-4"> <img src="./img/LogoBerriondo-removebg-preview.png" alt="Logo" width="100" height="50"
+    class="inline-block align-text-top"> Día de la Madre</h2>
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<div class="card">
+<div class="card-body text-center">
+<h5>Menú #1</h5>
+<p>Carne + acompañantes + postre</p>
+<button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#evento1">Ver</button>
+</div>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card">
+<div class="card-body text-center">
+<h5>Menú #2</h5>
+<p>Pechuga + ensalada + napoleón</p>
+<button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#evento2">Ver</button>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- MODALES EVENTOS -->
+<div class="modal fade" id="evento1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header"><h5>Menú Madre #1</h5></div>
+<div class="modal-body">Especial completo</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn whatsapp-btn">Reservar</a>
+</div>
+</div>
+</div>
+</div>
+
+<div class="modal fade" id="evento2">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header"><h5>Menú Madre #2</h5></div>
+<div class="modal-body">Especial premium</div>
+<div class="modal-footer">
+<a href="https://wa.me/573007526972" class="btn whatsapp-btn">Reservar</a>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer id="contacto">
+<p><img src="./img/LogoBerriondo-removebg-preview.png" alt="Logo" 
+    width="100" height="50" class="d-inline-block align-text-top"> El Berriondo Fonda Bar</p>
+<p>
+    <p>¡Venga pues y pasamos un momento bien BERRIONDO!</p>
+<a href="https://wa.me/573007526972" class="text-success">WhatsApp 300 752 6972</a> |
+<a href="https://www.instagram.com/@elberriondofondabar" class="text-warning" target="_blank">Instagram elberriondofondabar</a>
+</p>
+</footer>
+
+<a href="https://wa.me/573007526972?text=Hola%20quiero%20hacer%20un%20pedido"
+    class="whatsapp-float" 
+    target="_blank">
+    <img src="./img/whatsapp-fill (1).svg" alt="WhatsApp">
+
+</a>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function irAPlato(platoId) {
+    // Desplazarse a la sección #platos
+    document.getElementById('platos').scrollIntoView({ behavior: 'smooth' });
+    
+    // Esperar a que termine el desplazamiento y luego abrir el modal
+    setTimeout(() => {
+        const modal = new bootstrap.Modal(document.getElementById(platoId));
+        modal.show();
+    }, 500);
+}
+</script>
+
+</body>
+</html>
